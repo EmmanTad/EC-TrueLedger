@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Contact section: split card (info panel + underline form)
+   Colours come from :root in styles.css. To get the teal look from your
+   reference image, change --panel and --accent below, e.g.
+     --panel:#52b3ad;  --accent:#2aa8a0;
+   ========================================================================== */
+#contact{--panel:var(--navy);--panel-ink:var(--onnavy);--accent:var(--blue);--line:#c9d2e3}
+#contact .chead{text-align:center;margin-bottom:40px}
+#contact .chead h2{font-size:clamp(1.9rem,5vw,2.8rem)}
+#contact .chead h2::after{margin:14px auto 0}
+#contact .chead p{margin:16px auto 0;max-width:52ch;color:var(--muted)}
+
+/* The card */
+.contact-card{display:grid;grid-template-columns:5fr 7fr;gap:clamp(20px,4vw,56px);padding:14px;background:var(--paper);border-radius:28px;box-shadow:0 18px 50px rgba(11,37,89,.12)}
+.contact-card>*{min-width:0}
+@media(max-width:860px){.contact-card{grid-template-columns:1fr;gap:20px}}
+
+/* Left panel */
+.contact-panel{position:relative;overflow:hidden;isolation:isolate;background:var(--panel);color:var(--panel-ink);border-radius:20px;padding:clamp(26px,4vw,44px);display:flex;flex-direction:column;min-height:420px}
+.contact-panel h3{color:var(--paper);font-size:clamp(1.4rem,2.6vw,1.8rem)}
+.contact-panel .panel-intro{margin:12px 0 0;max-width:36ch;opacity:.92}
+.contact-panel::after{content:"";position:absolute;z-index:-1;right:-70px;bottom:-90px;width:300px;height:300px;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.04))}
+.contact-panel::before{content:"";position:absolute;z-index:-1;right:70px;bottom:130px;width:46px;height:46px;border-radius:50%;background:var(--gold);opacity:.9}
+.steps{list-style:none;margin:30px 0 0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;display:grid;gap:2px;padding:0 0 22px 52px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:700}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:42px;bottom:4px;width:2px;background:rgba(255,255,255,.28)}
+.steps strong{color:var(--paper)} .steps span{font-size:.95rem;opacity:.85}
+.panel-note{margin:auto 0 0;padding-top:12px;max-width:30ch;font-size:.95rem}
+.panel-note a{color:var(--gold);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.panel-note a:hover{color:var(--paper)}
+
+/* Form */
+#form{display:grid;gap:26px;align-content:start;padding:clamp(10px,2.5vw,34px) clamp(6px,2vw,28px) clamp(10px,2.5vw,26px);position:relative}
+.trap{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:26px 32px}
+.row>*,.field{min-width:0}
+.field{display:grid;gap:2px;align-content:start}
+.field>label,.field>.lbl{font-weight:400;font-size:.95rem;color:var(--muted);transition:color .25s}
+.field:focus-within>label,.field:focus-within>.lbl{color:var(--accent);font-weight:600}
+.req{color:#c62828}
+small{font-weight:400;color:var(--muted)}
+
+#form input,#form select,#form textarea{width:100%;font:600 1.1rem var(--body);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:10px 4px 9px;box-shadow:none;transition:border-color .25s,box-shadow .25s}
+#form input::placeholder,#form textarea::placeholder{color:#8a96ad;font-weight:400}
+#form textarea{resize:vertical;min-height:110px;line-height:1.5}
+#form input:focus,#form select:focus,#form textarea:focus{outline:none;border-bottom-color:var(--accent);box-shadow:0 2px 0 var(--accent)}
+#form input:focus-visible,#form select:focus-visible,#form textarea:focus-visible{outline:none}
+#form input:user-invalid,#form select:user-invalid,#form textarea:user-invalid{border-bottom-color:#c62828}
+#form select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:28px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9' fill='none' stroke='%2352607d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") right 6px center no-repeat}
+.phone{display:flex;gap:12px}
+.phone{align-items:flex-end}
+#form .phone select{flex:none;width:108px}
+.phone input{min-width:0}
+
+.hint{margin:-10px 0 0;font-size:.9rem;color:var(--muted)}
+.notice{margin:0;font-size:.92rem;color:var(--muted);border-left:3px solid var(--gold);padding-left:14px}
+.notice strong{color:var(--navy)}
+#send{justify-self:start;border-radius:12px;padding:14px 34px}
+
+/* Result message */
+#result{display:grid;gap:12px;padding:16px 18px;border-radius:12px;background:var(--wash);border-left:4px solid var(--blue)}
+#result.ok{border-left-color:#2e7d32;background:#eef7ee}
+#result.fail{border-left-color:#c62828;background:#fdeeee}
+#result strong{color:var(--navy)}
+#fallback{display:grid;gap:10px}
+#fallback textarea{min-height:0;font:400 .95rem var(--body);border:1px solid var(--line);border-radius:8px;padding:10px}
+
+@media(max-width:600px){
+  #send{justify-self:stretch;width:100%}
+  #result .btn,#fallback .btn{width:100%}
+  #form .phone select{width:96px}
+  .contact-panel{min-height:0}
+  .contact-panel::after{width:220px;height:220px;right:-60px;bottom:-70px}
+  .contact-panel::before{display:none}
+}
+@media(prefers-reduced-motion:reduce){#form input,#form select,#form textarea,.field>label{transition:none}}
+
+/* Tinted band behind the top of the card, white below (matches the reference) */
+#contact{background:linear-gradient(var(--wash) 0 250px,var(--paper) 250px)}
